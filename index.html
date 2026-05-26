@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pules Trivos - Carlos Henrich</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top, rgba(0,191,255,0.35), transparent 35%),
+    linear-gradient(180deg, #020617, #030712 45%, #000);
+  color:white;
+  padding:16px;
+  padding-bottom:100px;
+}
+
+/* FUNDO DECORATIVO */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,191,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,191,255,0.05) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* TOPO */
+
+.header{
+  text-align:center;
+  padding:22px 10px 16px;
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(0,191,255,0.12);
+  border:1px solid rgba(0,191,255,0.5);
+  color:#7dd3fc;
+  font-size:13px;
+  margin-bottom:14px;
+  box-shadow:0 0 20px rgba(0,191,255,0.25);
+}
+
+h1{
+  font-size:34px;
+  line-height:1.05;
+  font-weight:900;
+  background:linear-gradient(90deg,#38bdf8,#00f5ff,#22c55e);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 25px rgba(0,191,255,0.35);
+}
+
+.header p{
+  margin-top:10px;
+  color:#cbd5e1;
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* BUSCA */
+
+.search-area{
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:12px 0;
+  backdrop-filter:blur(18px);
+}
+
+.search-box{
+  background:rgba(15,23,42,0.88);
+  border:1px solid rgba(56,189,248,0.55);
+  border-radius:20px;
+  padding:4px;
+  box-shadow:
+    0 0 25px rgba(0,191,255,0.25),
+    inset 0 0 20px rgba(255,255,255,0.03);
+}
+
+.search-box input{
+  width:100%;
+  height:50px;
+  border:none;
+  outline:none;
+  border-radius:16px;
+  background:#020617;
+  color:white;
+  font-size:16px;
+  padding:0 18px;
+}
+
+.search-box input::placeholder{
+  color:#94a3b8;
+}
+
+/* INFO */
+
+.info{
+  margin:10px 0 16px;
+  background:rgba(34,197,94,0.1);
+  border:1px solid rgba(34,197,94,0.35);
+  color:#bbf7d0;
+  padding:12px 14px;
+  border-radius:18px;
+  font-size:13px;
+  text-align:center;
+}
+
+/* LISTA */
+
+.grid{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+/* CARD */
+
+.card{
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(145deg, rgba(15,23,42,0.96), rgba(2,6,23,0.98));
+  border:1px solid rgba(56,189,248,0.55);
+  border-radius:26px;
+  padding:18px;
+  box-shadow:
+    0 18px 45px rgba(0,0,0,0.45),
+    0 0 25px rgba(0,191,255,0.17);
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  top:-60px;
+  right:-60px;
+  width:130px;
+  height:130px;
+  background:radial-gradient(circle, rgba(0,191,255,0.35), transparent 65%);
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:5px;
+  height:100%;
+  background:linear-gradient(#00d9ff,#22c55e);
+  box-shadow:0 0 18px #00d9ff;
+}
+
+.card-content{
+  position:relative;
+  z-index:2;
+}
+
+/* TOPO DO CARD */
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.animal{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:900;
+  color:#e0f2fe;
+}
+
+.emoji{
+  width:46px;
+  height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:16px;
+  background:rgba(0,191,255,0.12);
+  border:1px solid rgba(125,211,252,0.35);
+  font-size:27px;
+  box-shadow:inset 0 0 18px rgba(0,191,255,0.12);
+}
+
+.valor{
+  min-width:78px;
+  text-align:center;
+  padding:9px 10px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#22c55e,#86efac);
+  color:#02140a;
+  font-weight:900;
+  font-size:15px;
+  box-shadow:0 0 18px rgba(34,197,94,0.35);
+}
+
+/* CÓDIGO */
+
+.codigo-label{
+  font-size:12px;
+  color:#94a3b8;
+  margin-bottom:6px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.codigo-box{
+  background:rgba(2,6,23,0.85);
+  border:1px solid rgba(59,130,246,0.65);
+  border-radius:18px;
+  padding:15px;
+  margin-bottom:14px;
+  box-shadow:inset 0 0 20px rgba(0,191,255,0.08);
+}
+
+.codigo{
+  text-align:center;
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:white;
+  text-shadow:0 0 12px rgba(255,255,255,0.25);
+}
+
+/* BOTÃO */
+
+button{
+  width:100%;
+  height:56px;
+  border:none;
+  border-radius:18px;
+  background:linear-gradient(135deg,#0284c7,#00bfff,#2563eb);
+  color:white;
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:.5px;
+  cursor:pointer;
+  box-shadow:
+    0 0 22px rgba(0,191,255,0.45),
+    inset 0 0 15px rgba(255,255,255,0.18);
+  transition:.2s;
+}
+
+button:active{
+  transform:scale(.96);
+  box-shadow:0 0 10px rgba(0,191,255,0.25);
+}
+
+/* SEM RESULTADO */
+
+.empty{
+  text-align:center;
+  padding:30px 15px;
+  color:#94a3b8;
+  border:1px dashed rgba(148,163,184,0.4);
+  border-radius:20px;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%) translateY(20px);
+  opacity:0;
+  pointer-events:none;
+  z-index:999;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:white;
+  padding:14px 22px;
+  border-radius:18px;
+  font-weight:900;
+  box-shadow:0 0 30px rgba(34,197,94,0.45);
+  transition:.3s;
+  white-space:nowrap;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* RODAPÉ */
+
+.footer{
+  text-align:center;
+  margin-top:26px;
+  color:#64748b;
+  font-size:13px;
+}
+
+/* CELULAR PEQUENO */
+
+@media(max-width:380px){
+  h1{
+    font-size:29px;
+  }
+
+  .animal{
+    font-size:20px;
+  }
+
+  .codigo{
+    font-size:24px;
+  }
+
+  .valor{
+    font-size:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="badge">Pules prontas para App Trivos</div>
+  <h1>Pules Carlos Henrich JB</h1>
+  <p>
+    As pules já estão prontas. É só copiar o código e colar no aplicativo.
+  </p>
+</header>
+
+<section class="search-area">
+  <div class="search-box">
+    <input type="text" id="busca" placeholder="🔍 Buscar por bicho ou código...">
+  </div>
+</section>
+
+<div class="info">
+  Toque no botão azul para copiar a pule desejada.
+</div>
+
+<main class="grid" id="grid"></main>
+
+<div class="footer">
+  © Carlos Henrich JB
+</div>
+
+<div class="toast" id="toast">
+  Pule copiada com sucesso!
+</div>
+
+<script>
+const pules = [
+  {nome:"Avestruz", emoji:"🦩", valor:"5,60", codigo:"352146054"},
+  {nome:"Águia", emoji:"🦅", valor:"5,20", codigo:"353767791"},
+  {nome:"Burro", emoji:"🫏", valor:"5,50", codigo:"353768525"},
+  {nome:"Borboleta", emoji:"🦋", valor:"6,80", codigo:"469395614"},
+  {nome:"Cachorro", emoji:"🐕", valor:"6,00", codigo:"354252794"},
+  {nome:"Cabra", emoji:"🐐", valor:"6,00", codigo:"353942857"},
+  {nome:"Carneiro", emoji:"🐏", valor:"5,70", codigo:"350854357"},
+  {nome:"Camelo", emoji:"🐫", valor:"5,60", codigo:"353766043"},
+  {nome:"Cobra", emoji:"🐍", valor:"5,60", codigo:"354510284"},
+  {nome:"Coelho", emoji:"🐇", valor:"5,60", codigo:"352166099"},
+  {nome:"Cavalo", emoji:"🐎", valor:"5,60", codigo:"354605937"},
+  {nome:"Elefante", emoji:"🐘", valor:"6,00", codigo:"354508363"},
+  {nome:"Galo", emoji:"🐓", valor:"7,60", codigo:"427166732"},
+  {nome:"Gato", emoji:"🐱", valor:"5,50", codigo:"354351384"},
+  {nome:"Jacaré", emoji:"🐊", valor:"6,80", codigo:"427181256"},
+  {nome:"Leão", emoji:"🦁", valor:"6,00", codigo:"383816820"},
+  {nome:"Macaco", emoji:"🐒", valor:"6,90", codigo:"375790274"},
+  {nome:"Porco", emoji:"🐖", valor:"5,60", codigo:"352139676"},
+  {nome:"Pavão", emoji:"🦚", valor:"5,60", codigo:"352198231"},
+  {nome:"Peru", emoji:"🦃", valor:"6,00", codigo:"354333989"},
+  {nome:"Touro", emoji:"🐂", valor:"6,40", codigo:"372046350"},
+  {nome:"Tigre", emoji:"🐅", valor:"5,60", codigo:"354518451"},
+  {nome:"Urso", emoji:"🧸", valor:"5,60", codigo:"352057803"},
+  {nome:"Veado", emoji:"🦌", valor:"5,60", codigo:"354514284"},
+  {nome:"Vaca", emoji:"🐄", valor:"9,70", codigo:"431284128"},
+  {nome:"Meus Milhar", emoji:"🤭", valor:"6,90", codigo:"470451404"},
+  {nome:"Centena", emoji:"🐄", valor:"12,00", codigo:"325774129"}
+];
+
+const grid = document.getElementById("grid");
+const busca = document.getElementById("busca");
+const toast = document.getElementById("toast");
+
+function renderizar(lista){
+  grid.innerHTML = "";
+
+  if(lista.length === 0){
+    grid.innerHTML = `
+      <div class="empty">
+        Nenhuma pule encontrada.
+      </div>
+    `;
+    return;
+  }
+
+  lista.forEach(pule => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="card-content">
+
+        <div class="card-top">
+          <div class="animal">
+            <div class="emoji">${pule.emoji}</div>
+            <span>${pule.nome}</span>
+          </div>
+
+          <div class="valor">
+            R$ ${pule.valor}
+          </div>
+        </div>
+
+        <div class="codigo-label">
+          Código da pule
+        </div>
+
+        <div class="codigo-box">
+          <div class="codigo">${pule.codigo}</div>
+        </div>
+
+        <button onclick="copiar('${pule.codigo}', '${pule.nome}')">
+          📋 Copiar Pule
+        </button>
+
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+function copiar(codigo, nome){
+  navigator.clipboard.writeText(codigo).then(() => {
+    toast.textContent = `${nome} copiada!`;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 1700);
+  });
+}
+
+busca.addEventListener("input", () => {
+  const termo = busca.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  const filtrado = pules.filter(p => {
+    const nome = p.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return nome.includes(termo) || p.codigo.includes(termo);
+  });
+
+  renderizar(filtrado);
+});
+
+renderizar(pules);
+</script>
+
+</body>
+</html>
